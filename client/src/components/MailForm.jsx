@@ -18,7 +18,7 @@ export default function MailForm() {
       .filter((email) => email.length > 0);
 
     try {
-      const res = await axios.post('http://localhost:5050/api/mail/send', {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/mail/send`, {
         subject,
         body,
         recipients: recipientList,
